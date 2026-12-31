@@ -924,8 +924,7 @@ static void CL_PlayDemo_f(void)
     Con_Popup(true);
     SCR_UpdateScreen();
 
-    q2proto_protocol_t protocol = q2proto_protocol_from_netver(cls.serverProtocol);
-    q2proto_init_clientcontext(&cls.q2proto_ctx, protocol);
+    q2proto_init_clientcontext(&cls.q2proto_ctx, q2proto_protocol_from_netver(cls.serverProtocol));
 
     // parse the first message just read
     CL_ParseServerMessage();
@@ -935,7 +934,7 @@ static void CL_PlayDemo_f(void)
     cls.demo.server_info.game_api = cls.q2proto_ctx.features.server_game_api;
     q2proto_connect_t connect_info;
     memset(&connect_info, 0, sizeof(connect_info));
-    connect_info.protocol = protocol;
+    connect_info.protocol = q2proto_protocol_from_netver(cls.serverProtocol); // note: procotol probably has changed due to serverdata message
     connect_info.version = cls.protocolVersion;
     connect_info.q2pro_nctype = cls.netchan.type;
     q2proto_error_t err = q2proto_init_servercontext(&cls.demo.q2proto_context, &cls.demo.server_info, &connect_info);
