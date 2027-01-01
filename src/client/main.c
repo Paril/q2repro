@@ -738,6 +738,9 @@ void CL_Disconnect(error_type_t type)
     cls.errorReceived = false;
 #endif
 
+    // stop playback and/or recording
+    CL_CleanupDemos();
+
     if (cls.netchan.protocol) {
         // send a disconnect message to the server
         q2proto_clc_message_t message = {.type = Q2P_CLC_STRINGCMD};
@@ -750,9 +753,6 @@ void CL_Disconnect(error_type_t type)
 
         Netchan_Close(&cls.netchan);
     }
-
-    // stop playback and/or recording
-    CL_CleanupDemos();
 
     // stop download
     CL_CleanupDownloads();
