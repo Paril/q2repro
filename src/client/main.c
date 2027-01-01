@@ -185,11 +185,16 @@ static request_t *CL_FindRequest(void)
 
 //======================================================================
 
+bool CL_CanSetSetting(void)
+{
+    return cls.q2proto_ctx.features.setting && cls.state >= ca_connected && !cls.demo.playback;
+}
+
 static void CL_UpdateGunSetting(void)
 {
     int nogun;
 
-    if (!cls.q2proto_ctx.features.setting) {
+    if (!CL_CanSetSetting()) {
         return;
     }
 
@@ -210,7 +215,7 @@ static void CL_UpdateGunSetting(void)
 
 static void CL_UpdateGibSetting(void)
 {
-    if (!cls.q2proto_ctx.features.setting || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
+    if (!CL_CanSetSetting() || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
         return;
     }
 
@@ -223,7 +228,7 @@ static void CL_UpdateGibSetting(void)
 
 static void CL_UpdateFootstepsSetting(void)
 {
-    if (!cls.q2proto_ctx.features.setting || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
+    if (!CL_CanSetSetting() || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
         return;
     }
 
@@ -236,7 +241,7 @@ static void CL_UpdateFootstepsSetting(void)
 
 static void CL_UpdatePredictSetting(void)
 {
-    if (!cls.q2proto_ctx.features.setting || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
+    if (!CL_CanSetSetting() || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
         return;
     }
 
@@ -251,7 +256,7 @@ static void CL_UpdatePredictSetting(void)
 static void CL_UpdateRateSetting(void)
 {
     // Rerelease protocol sends framerate in server data
-    if (!cls.q2proto_ctx.features.setting || cls.serverProtocol != PROTOCOL_VERSION_Q2PRO) {
+    if (!CL_CanSetSetting() || cls.serverProtocol != PROTOCOL_VERSION_Q2PRO) {
         return;
     }
 
@@ -267,7 +272,7 @@ void CL_UpdateRecordingSetting(void)
 {
     int rec;
 
-    if (!cls.q2proto_ctx.features.setting) {
+    if (!CL_CanSetSetting()) {
         return;
     }
 
@@ -292,7 +297,7 @@ void CL_UpdateRecordingSetting(void)
 
 static void CL_UpdateFlaresSetting(void)
 {
-    if (!cls.q2proto_ctx.features.setting || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
+    if (!CL_CanSetSetting() || cls.serverProtocol < PROTOCOL_VERSION_Q2PRO) {
         return;
     }
     if (!cl.csr.extended) {

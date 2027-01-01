@@ -772,6 +772,7 @@ static inline void CL_AdvanceValue(float *restrict val, float target, float spee
 void CL_Init(void);
 void CL_Quit_f(void);
 void CL_Disconnect(error_type_t type);
+bool CL_CanSetSetting(void);
 void CL_UpdateRecordingSetting(void);
 void CL_Begin(void);
 void CL_CheckForResend(void);

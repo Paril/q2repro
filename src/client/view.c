@@ -338,7 +338,7 @@ static void V_TestLights(void)
 
 void CL_UpdateBlendSetting(void)
 {
-    if (!cls.q2proto_ctx.features.setting) {
+    if (!CL_CanSetSetting()) {
         return;
     }
 
